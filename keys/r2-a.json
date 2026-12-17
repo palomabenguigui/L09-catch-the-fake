@@ -1,0 +1,26 @@
+{
+  "round": 2,
+  "faker": "agent-a",
+  "topic": "The Eiffel Tower",
+  "salt": "5438d74d18693ed7608eb5202f0a3df7",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "changed name",
+      "fake": "Its design was developed by engineers Maurice Koechlin and Émile Nouguier, with architectural input from Charles Garnier.",
+      "truth": "Its design was developed by engineers Maurice Koechlin and Émile Nouguier, with architectural input from Stephen Sauvestre."
+    },
+    {
+      "id": "f2",
+      "type": "changed number",
+      "fake": "Construction took just over three years.",
+      "truth": "Construction took just over two years."
+    },
+    {
+      "id": "f3",
+      "type": "negation added",
+      "fake": "Gustave Eiffel never kept a private apartment near the summit.",
+      "truth": "Gustave Eiffel kept a private apartment near the summit."
+    }
+  ]
+}

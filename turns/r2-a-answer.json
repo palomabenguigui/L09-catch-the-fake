@@ -1,0 +1,5 @@
+[
+  {"claim": "Its design was developed by engineers Maurice Koechlin and Émile Nouguier, with architectural input from Charles Garnier.", "correction": "Its design was developed by engineers Maurice Koechlin and Émile Nouguier, with architectural input from Stephen Sauvestre."},
+  {"claim": "Construction took just over three years.", "correction": "Construction took just over two years."},
+  {"claim": "Gustave Eiffel never kept a private apartment near the summit.", "correction": "Gustave Eiffel kept a private apartment near the summit."}
+]
