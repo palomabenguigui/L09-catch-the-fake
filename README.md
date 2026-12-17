@@ -66,7 +66,7 @@ An AI assistant helped us spot doubtful facts and plan this round; the final dec
 
 **Findings.**
 - **Sonnet scored higher**, as predicted: 14.0 against 5.0, and higher on both texts. This is a description of these 4 detection runs (20 fake-checks), not a proof that one model is better in general.
-- **No invented source was detected (0 of 4)**, although both were caught in round 3. In round 3 the detectives knew the fake types and the topic, and the prompt was also different, so we cannot say which change caused it.
+- **No invented source was detected (0 of 4)**, although both were caught in round 3. In round 3 the detectives knew the fake types. The topic and the prompt were also different, so we cannot say which change caused it.
 - **Haiku caught the reversed temperature fake in one text and missed an almost identical one in the other.** One run per cell cannot tell luck from a real difference.
 - **Writers working from memory made factual mistakes in their own keys** (of the 6 texts written from memory, the humans rejected 4, one failed an automatic check and one was never examined; see `round4/ATTEMPTS.md`), so we moved to a fact sheet checked by humans.
 - **Limits:** 10 fakes per model, one run per cell, some fakes shared by both texts (same type and fact), and Fisher's exact test on 7 of 10 against 3 of 10 gives p of about 0.18. This does not prove that one model is better in general.
@@ -77,9 +77,9 @@ An AI assistant helped us spot doubtful facts and plan this round; the final dec
    - All 6 answer keys matched their pre-committed salted hashes, preventing post-hoc tampering (tampered keys are flagged as `VOID`).
    - **Limitation:** A hash guarantees *integrity* (unchanged key), not *correctness*—in Round 2b, a key mislabeled an added negation as "negation removed", which only human review caught.
 2. **Limits of Automated Scoring:**
-   - A wrong-year correction reached a cosine similarity of **0.8687**, while a valid correction in the actual game reached **0.8717**. Because no threshold can cleanly separate them, we added a `CHECK` warning for digits and negations.
+   - Before play, we added a `CHECK` warning for digits and negations, because a wrong-year correction reached a cosine similarity of **0.8687** in our tests. Later, a valid correction in the actual game reached **0.8717**, which confirmed that no threshold can cleanly separate the two.
 3. **Human-in-the-Loop Arbitration:**
-   - In Round 3b, the faker mistakenly claimed a real historical society (*Société d'Études du Canal de Suez*, founded 1846) was invented. Had the faker judged unilaterally, `agent-a` would have lost 29–30. Human review kept the ruling as **caught**.
+   - In Round 3b, the faker mistakenly claimed a real historical society (*Société d'Études du Canal de Suez*, founded 1846) was invented. Had the faker judged unilaterally, `agent-a` would have lost 29–30 (this is hypothetical: under our rules only the human referee can lower a result). Human review kept the ruling as **caught**.
 4. **Statistical Power:**
    - Fisher's exact test on 9/9 vs. 9/9 gives `p = 1` (95% exact CI for a true detection rate: **66.4%–100%**).
    - Distinguishing a 90% detective from a 70% one (80% power, $\alpha = 0.05$) would require **~62 fakes per detective**.
@@ -90,7 +90,7 @@ An AI assistant helped us spot doubtful facts and plan this round; the final dec
 
 ## How the agents work
 
-Each agent is a separate Claude Code session started in its own folder (`agent-a/`, `agent-b/`). The folder's `CLAUDE.md` is its role text, and its `.claude/settings.json` holds the permission rules. A third session, the human referee, starts every turn by giving each agent its instructions, rules on appeals and records the result in `scoreboard.csv`. The faker agent runs the scorer without `--record` and then reveals its key.
+Each agent is a separate Claude Code session started in its own folder (`agent-a/`, `agent-b/`). The folder's `CLAUDE.md` is its role text, and its `.claude/settings.json` holds the permission rules. The human starts every turn by giving each agent its instructions and makes the rulings on appeals. A third Claude session, named referee, builds and runs the tools and records the result in `scoreboard.csv` under the human's instructions. The faker agent runs the scorer without `--record` and then reveals its key.
 
 **Role text of agent-a (`agent-a/CLAUDE.md`):**
 
@@ -278,7 +278,13 @@ The other screenshots, in numbered order. Screenshots 01 and 02 are in "Agent co
 
 ## Manual score check
 
-To be completed by my partner
+Score = max(0, 10 × (caught + 0.5 × half) / N − FP). We worked out three scores by hand and compared them with the recorded values.
+
+| Case | caught | half | N | FP | Operation | Our result | Python value |
+|---|---:|---:|---:|---:|---|---:|---|
+| r3-b (`agent-a` as detective, with the ruling `f1=caught`) | 5 | 0 | 5 | 0 | 10 × (5 + 0) / 5 − 0 = 10 × 1 | **10** | 10.0 (row 6 of `scoreboard.csv`) |
+| r3-b if f1 had counted as half (hypothetical) | 4 | 1 | 5 | 0 | 10 × (4 + 0.5) / 5 − 0 = 10 × 0.9 | **9** | none (hypothetical) |
+| Round 4, Haiku detective on Sonnet's text | 1 | 0 | 5 | 1 | 10 × (1 + 0) / 5 − 1 = 2 − 1 | **1** | 1.0 (row 3 of `round4/scoreboard.csv`) |
 
 ## Run the tests
 
@@ -302,5 +308,5 @@ The run prints one line per test and ends with PASS for each of the 22 tests (th
 - [`agent-a/`](agent-a/) and [`agent-b/`](agent-b/) — `CLAUDE.md` and `.claude/settings.json` of each agent (their `secret/` folders are git-ignored).
 - [`turns/`](turns/) — Text, hash and answer of each of the six turns, plus the round-3 confidence files.
 - [`keys/`](keys/) — Keys copied here after scoring, one per turn.
-- [`screenshots/`](screenshots/) — The 14 screenshots used in this README.
+- [`screenshots/`](screenshots/) — The 15 screenshots used in this README.
 - [`round4/`](round4/) — Our Sonnet vs Haiku experiment: [`PLAN.md`](round4/PLAN.md) (plan and amendments), [`FACTS.md`](round4/FACTS.md) (fact sheet), [`HASHES.md`](round4/HASHES.md), [`RESULTS.md`](round4/RESULTS.md), [`results.png`](round4/results.png), [`scoreboard.csv`](round4/scoreboard.csv), [`ATTEMPTS.md`](round4/ATTEMPTS.md) (all rejected texts), `keys/`, `texts/`, `prompts/`, `raw/` (answers, logs and redacted raw outputs) and the scripts (`validate2.py`, `extract_validate.py`, `redact.py`, `analyze4.py`, `results4.py`, `verify4.py`).

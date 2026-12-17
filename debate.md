@@ -98,3 +98,11 @@ Not rejecting H0 does not prove that the agents are equal. It only means that th
 - "No internet" was enforced by blocking the web tools and `curl`/`wget`, not by disconnecting the computer.
 
 To make the game measure something, we would use less known topics, hide N and the fake types, include some texts with no fakes at all, use two different models and play many more turns.
+
+## 10. Round 4: what changed when we used two models
+
+Section 9 listed next steps. In round 4 we tried two of them: two different models (Claude Sonnet 5.5 and Claude Haiku 5.5, each as detective on both texts) and detectives who were not told the number of fakes or their types. We built the texts from a fact sheet that we checked ourselves. The full report is in [round4/RESULTS.md](round4/RESULTS.md).
+
+The ceiling effect disappeared: scores ranged from 1.0 to 8.0 instead of being 10 every time. Sonnet scored 14.0 in total (7 of 10 fakes caught) and Haiku 5.0 (3 of 10, plus one false positive), so our prediction was right in this sample. No invented source was detected (0 of 4), although both were caught in round 3, and we cannot say which change caused this.
+
+This is not proof. With 10 fakes per model and one run per case, Fisher's exact test gives p of about 0.18, and the two texts differed in difficulty. Next we would use many more fakes, repeat each run several times, let each model write as well as detect on more topics, and add texts with no fakes.

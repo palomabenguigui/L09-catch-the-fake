@@ -108,7 +108,7 @@ The published keys are byte for byte the files that were locked and used for sco
 
 - **Small sample.** 10 fakes per detective model, one run per cell. Fisher's exact test on 7 of 10 against 3 of 10 gives p about 0.18, so chance cannot be ruled out. This does not show that one model is better in general.
 - **The texts differ.** Both detectives scored lower on Sonnet's text. Some fakes are the same type and the same fact in both texts, so the 10 fakes are not independent.
-- **Invented source.** No invented source was detected (0 of 4). In round 3 the detectives caught both. In round 3 the detectives knew the fake types and the topic and the prompt was different, so we cannot say which change caused it.
+- **Invented source.** No invented source was detected (0 of 4). In round 3 the detectives caught both. In round 3 the detectives knew the fake types. The topic and the prompt were also different, so we cannot say which change caused it.
 - **Same temperature fake, different result.** Haiku caught the reversed temperature fake in Sonnet's text and missed an almost identical one in its own text. One run per cell cannot tell luck from a real difference.
 - **Writers working from memory made mistakes.** In earlier attempts the writers' own keys contained disputed facts, so we moved to a human-checked fact sheet. Because of this the texts only contain the 21 listed facts.
 - **Prompt.** The detectives were told only that some statements may be false. Detection was one pass with no second look, and Haiku flagged fewer claims (4) than Sonnet (7).
