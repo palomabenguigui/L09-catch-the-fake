@@ -15,7 +15,8 @@ sys.path.insert(0, str(HERE.parent / "tools"))
 from judge_tools import cosine_sim  # noqa: E402
 from score_turn import DETECT_T, score  # noqa: E402
 
-ARGUABLE = {"sonnet": "f4"}  # writer -> arguable fake id (see secret/arguable.txt; hash in HASHES.md)
+ARGUABLE = {"sonnet": "f4"}  # writer -> arguable fake id (see keys/arguable.txt; hash in HASHES.md)
+POSTHOC = {"sonnet": {"f2", "f4"}}  # fakes left out in the analysis added after the results (RESULTS.md); printed only
 
 
 def log_of(key, claims):
@@ -30,7 +31,7 @@ def log_of(key, claims):
 
 
 def main():
-    out, per_det = {}, {}
+    out, per_det, post = {}, {}, {}
     for det in ("sonnet", "haiku"):
         for w in ("sonnet", "haiku"):
             key = json.loads((HERE / "keys" / f"r4-{w}-key.json").read_text())
@@ -64,6 +65,10 @@ def main():
             else:
                 res["without_arguable"] = None
             out[f"{det}-on-{w}"] = res
+            drop = POSTHOC.get(w, set())
+            k3 = dict(key, fakes=[f for f in key["fakes"] if f["id"] not in drop])
+            c3 = [c for i, c in enumerate(claims) if i not in {matched[x] for x in drop if x in matched}]
+            post.setdefault(det, []).append(score(k3, c3, log=lambda *_: None)["score"])
             per_det.setdefault(det, []).append(res)
     (HERE / "raw" / "analysis4.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
     for k, v in out.items():
@@ -78,6 +83,7 @@ def main():
               f"fp {sum(r['main']['fp'] for r in rs)}, traps accused {sum(r['traps_accused'] for r in rs)}, "
               f"avg conf correct {sum(cc) / len(cc):.1f} (n={len(cc)}), avg conf FP "
               f"{(sum(cf) / len(cf)) if cf else float('nan'):.1f} (n={len(cf)})")
+    print("post-hoc totals, Sonnet's f2 and f4 left out:", {d: round(sum(x), 2) for d, x in post.items()}, {d: [round(y, 2) for y in x] for d, x in post.items()})
     for k, v in out.items():
         for f in v["fps"]:
             print("FP", k, json.dumps(f, ensure_ascii=False))
