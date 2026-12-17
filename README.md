@@ -1,4 +1,4 @@
-﻿# Catch the Fake (L09) — Group `shirloma`
+﻿# Catch the Fake (L09) 
 
 Adversarial evaluation exercise pitting two LLM agents (`agent-a` and `agent-b`, both running **Claude Sonnet 5.5**) against each other in alternating **Faker** and **Detective** roles.
 
