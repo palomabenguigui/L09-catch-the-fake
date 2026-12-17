@@ -1,0 +1,7 @@
+[
+  {"claim": "A survey by the Alexandria Hydrographic Society in the 1840s showed that the Mediterranean and the Red Sea stand at almost the same level.", "correction": "A survey by the Suez Canal Study Society in the 1840s showed that the Mediterranean and the Red Sea stand at almost the same level."},
+  {"claim": "Khedive Isma'il's sale of Egypt's canal shares to Britain in 1875 caused the country's financial difficulties.", "correction": "The country's financial difficulties caused Khedive Isma'il to sell Egypt's canal shares to Britain in 1875."},
+  {"claim": "At the southern end lies the city of Suez, on the Gulf of Aqaba.", "correction": "At the southern end lies the city of Suez, on the Gulf of Suez."},
+  {"claim": "The New Suez Canal, a parallel channel in the northern section, opened in August 2014.", "correction": "The New Suez Canal, a parallel channel in the northern section, opened in August 2015."},
+  {"claim": "The Suez Canal was completed more than four decades after the Panama Canal.", "correction": "The Suez Canal was completed more than four decades before the Panama Canal."}
+]

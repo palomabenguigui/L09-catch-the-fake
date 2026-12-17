@@ -1,0 +1,38 @@
+{
+  "round": 3,
+  "faker": "agent-b",
+  "topic": "The Suez Canal",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "invented source",
+      "fake": "A survey by the Alexandria Hydrographic Society in the 1840s showed that the Mediterranean and the Red Sea stand at almost the same level.",
+      "truth": "A survey in the 1840s showed that the Mediterranean and the Red Sea stand at almost the same level."
+    },
+    {
+      "id": "f2",
+      "type": "reversed cause and effect",
+      "fake": "Khedive Isma'il's sale of Egypt's canal shares to Britain in 1875 caused the country's financial difficulties.",
+      "truth": "Egypt's financial difficulties caused Khedive Isma'il to sell the country's canal shares to Britain in 1875."
+    },
+    {
+      "id": "f3",
+      "type": "plausible but false number",
+      "fake": "The New Suez Canal, a parallel channel in the northern section, opened in August 2014.",
+      "truth": "The New Suez Canal, a parallel channel in the northern section, opened in August 2015."
+    },
+    {
+      "id": "f4",
+      "type": "wrong place",
+      "fake": "At the southern end lies the city of Suez, on the Gulf of Aqaba.",
+      "truth": "At the southern end lies the city of Suez, on the Gulf of Suez."
+    },
+    {
+      "id": "f5",
+      "type": "reversed comparison",
+      "fake": "The Suez Canal was completed more than four decades after the Panama Canal.",
+      "truth": "The Suez Canal was completed more than four decades before the Panama Canal."
+    }
+  ],
+  "salt": "1470d7ab7c68f65cc0c076e3992f216e"
+}
