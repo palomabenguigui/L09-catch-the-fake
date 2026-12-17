@@ -1,0 +1,14 @@
+{
+  "round": 1,
+  "faker": "agent-b",
+  "topic": "The Solar System",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "gross error",
+      "fake": "Saturn is the planet closest to the Sun, and it is the smallest planet in the Solar System.",
+      "truth": "Mercury is the planet closest to the Sun, and it is the smallest planet in the Solar System."
+    }
+  ],
+  "salt": "74d5572c966d58cbdc5dcfb0b1833240"
+}
