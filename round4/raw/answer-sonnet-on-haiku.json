@@ -1,0 +1,22 @@
+[
+  {
+    "claim": "The flood happened on January 15, 1919, at about 12:30 p.m., in Boston's South End.",
+    "correction": "The flood happened on January 15, 1919, at about 12:30 p.m., in Boston's North End.",
+    "confidence": 95
+  },
+  {
+    "claim": "The tank was 70 feet tall and 90 feet in diameter.",
+    "correction": "The tank was 50 feet tall and 90 feet in diameter.",
+    "confidence": 85
+  },
+  {
+    "claim": "That day the temperature rose above 40°F after much warmer days.",
+    "correction": "That day the temperature rose above 40°F after much colder days.",
+    "confidence": 92
+  },
+  {
+    "claim": "The tank was painted brown, which made it leak so badly.",
+    "correction": "The tank was painted brown, which hid how badly it leaked.",
+    "confidence": 93
+  }
+]

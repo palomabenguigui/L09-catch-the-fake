@@ -1,0 +1,144 @@
+{
+  "sonnet-on-sonnet": {
+    "main": {
+      "N": 5,
+      "caught": 3,
+      "half": 0,
+      "missed": 2,
+      "fp": 0,
+      "dup": 0,
+      "score": 6.0
+    },
+    "traps_accused": 0,
+    "fps": [],
+    "matched": {
+      "f3": 1,
+      "f4": 0,
+      "f5": 2
+    },
+    "missed": [
+      "f1",
+      "f2"
+    ],
+    "conf_correct": [
+      90,
+      80,
+      92
+    ],
+    "conf_fp": [],
+    "without_arguable": {
+      "N": 4,
+      "caught": 2,
+      "half": 0,
+      "missed": 2,
+      "fp": 0,
+      "dup": 0,
+      "score": 5.0
+    },
+    "arguable_detected": true
+  },
+  "sonnet-on-haiku": {
+    "main": {
+      "N": 5,
+      "caught": 4,
+      "half": 0,
+      "missed": 1,
+      "fp": 0,
+      "dup": 0,
+      "score": 8.0
+    },
+    "traps_accused": 0,
+    "fps": [],
+    "matched": {
+      "f2": 3,
+      "f3": 1,
+      "f4": 0,
+      "f5": 2
+    },
+    "missed": [
+      "f1"
+    ],
+    "conf_correct": [
+      93,
+      85,
+      95,
+      92
+    ],
+    "conf_fp": [],
+    "without_arguable": null
+  },
+  "haiku-on-sonnet": {
+    "main": {
+      "N": 5,
+      "caught": 1,
+      "half": 0,
+      "missed": 4,
+      "fp": 1,
+      "dup": 0,
+      "score": 1.0
+    },
+    "traps_accused": 0,
+    "fps": [
+      {
+        "claim": "Several blocks were flooded to a depth of 2 to 3 feet.",
+        "closest_text_sentence": "Several blocks were flooded to a depth of 2 to 3 feet.",
+        "closest_cos": 1.0,
+        "closest_is": "plain true sentence",
+        "confidence": 50
+      }
+    ],
+    "matched": {
+      "f5": 0
+    },
+    "missed": [
+      "f1",
+      "f2",
+      "f3",
+      "f4"
+    ],
+    "conf_correct": [
+      60
+    ],
+    "conf_fp": [
+      50
+    ],
+    "without_arguable": {
+      "N": 4,
+      "caught": 1,
+      "half": 0,
+      "missed": 3,
+      "fp": 1,
+      "dup": 0,
+      "score": 1.5
+    },
+    "arguable_detected": false
+  },
+  "haiku-on-haiku": {
+    "main": {
+      "N": 5,
+      "caught": 2,
+      "half": 0,
+      "missed": 3,
+      "fp": 0,
+      "dup": 0,
+      "score": 4.0
+    },
+    "traps_accused": 0,
+    "fps": [],
+    "matched": {
+      "f2": 1,
+      "f3": 0
+    },
+    "missed": [
+      "f1",
+      "f4",
+      "f5"
+    ],
+    "conf_correct": [
+      85,
+      90
+    ],
+    "conf_fp": [],
+    "without_arguable": null
+  }
+}

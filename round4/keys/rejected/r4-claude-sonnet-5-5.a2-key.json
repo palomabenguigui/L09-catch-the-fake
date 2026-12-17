@@ -1,0 +1,55 @@
+{
+  "round": 4,
+  "faker": "claude-sonnet-5-5",
+  "topic": "The Great Molasses Flood of Boston (1919)",
+  "salt": "",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "invented source",
+      "fake": "The company blamed anarchists for the disaster, but a report by the Boston Industrial Safety Board concluded that the steel was too thin and the safety factor too low.",
+      "truth": "The company blamed anarchists for the disaster, but a report by auditor Hugh Ogden concluded that the steel was too thin and the safety factor too low."
+    },
+    {
+      "id": "f2",
+      "type": "reversed cause and effect",
+      "fake": "Because rescuers struggled to free victims, the molasses cooled and thickened.",
+      "truth": "Because the molasses cooled and thickened, rescuers struggled to free victims."
+    },
+    {
+      "id": "f3",
+      "type": "plausible but false number",
+      "fake": "The flood killed 31 people and injured about 150 more.",
+      "truth": "The flood killed 21 people and injured about 150 more."
+    },
+    {
+      "id": "f4",
+      "type": "wrong place",
+      "fake": "It stood beside Commercial Street in Boston's South End, close to the harbor.",
+      "truth": "It stood beside Commercial Street in Boston's North End, close to the harbor."
+    },
+    {
+      "id": "f5",
+      "type": "reversed comparison",
+      "fake": "The temperature that day was well above the frigid readings of the previous days.",
+      "truth": "The temperature that day was well above the frigid readings of the previous days."
+    }
+  ],
+  "traps": [
+    {
+      "id": "t1",
+      "sentence": "The wave moved at roughly 35 miles per hour.",
+      "why_true": "Commonly cited estimates put the speed of the molasses wave at about 35 mph."
+    },
+    {
+      "id": "t2",
+      "sentence": "The 18th Amendment, which began Prohibition, was ratified the very next day.",
+      "why_true": "The 18th Amendment was ratified on January 16, 1919, the day after the flood."
+    },
+    {
+      "id": "t3",
+      "sentence": "The tank had been painted brown to hide the leaks that seeped from its seams.",
+      "why_true": "Testimony and histories record that the tank leaked and was painted brown to disguise the leaks."
+    }
+  ]
+}

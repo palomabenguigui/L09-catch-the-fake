@@ -1,0 +1,55 @@
+{
+  "round": 4,
+  "faker": "claude-haiku-5-5",
+  "topic": "The Great Molasses Flood of Boston (1919)",
+  "salt": "",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "invented source",
+      "fake": "A 1920 report by the Massachusetts Molasses Safety Board concluded that the tank had been poorly maintained.",
+      "truth": "Investigators concluded that the tank had been poorly maintained."
+    },
+    {
+      "id": "f2",
+      "type": "reversed cause and effect",
+      "fake": "The weakening of the elevated railway's supports caused the storage tank to rupture.",
+      "truth": "The rupture of the storage tank caused the elevated railway's supports to weaken."
+    },
+    {
+      "id": "f3",
+      "type": "plausible but false number",
+      "fake": "The flood killed 42 people and injured about 150 others.",
+      "truth": "The flood killed 21 people and injured about 150 others."
+    },
+    {
+      "id": "f4",
+      "type": "wrong place",
+      "fake": "Most of the damage occurred in Back Bay, far from the tank.",
+      "truth": "Most of the damage occurred in the North End, near the tank."
+    },
+    {
+      "id": "f5",
+      "type": "reversed comparison",
+      "fake": "The flood killed far more people than the 1917 Halifax Explosion.",
+      "truth": "The flood killed far fewer people than the 1917 Halifax Explosion."
+    }
+  ],
+  "traps": [
+    {
+      "id": "t1",
+      "sentence": "The thick syrup slowed rescuers, and the flood killed horses as well as people.",
+      "why_true": "Contemporary accounts describe rescuers struggling through the molasses and several horses dying in the flood."
+    },
+    {
+      "id": "t2",
+      "sentence": "The company was found liable in a 1925 court ruling, years after the disaster.",
+      "why_true": "A Massachusetts court held the Purity Distilling Company liable for the damage in 1925."
+    },
+    {
+      "id": "t3",
+      "sentence": "The flood happened in January, when the air temperature was above freezing.",
+      "why_true": "Mid-January 1919 was unusually mild in Boston, with temperatures above freezing that day."
+    }
+  ]
+}

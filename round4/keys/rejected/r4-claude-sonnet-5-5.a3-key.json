@@ -1,0 +1,55 @@
+{
+  "round": 4,
+  "faker": "claude-sonnet-5-5",
+  "topic": "The Great Molasses Flood of Boston (1919)",
+  "salt": "",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "invented source",
+      "fake": "According to a 1920 Massachusetts Board of Tank Safety survey, the tank was structurally unsound.",
+      "truth": "According to the court-appointed auditor Hugh Ogden, the tank was structurally unsound."
+    },
+    {
+      "id": "f2",
+      "type": "reversed cause and effect",
+      "fake": "Because the company painted the tank brown, it began to leak.",
+      "truth": "Because the tank leaked, the company painted it brown."
+    },
+    {
+      "id": "f3",
+      "type": "plausible but false number",
+      "fake": "Thirty-one people died and about 150 were injured.",
+      "truth": "Twenty-one people died and about 150 were injured."
+    },
+    {
+      "id": "f4",
+      "type": "wrong place",
+      "fake": "The tank stood on Commercial Street in South Boston.",
+      "truth": "The tank stood on Commercial Street in the North End."
+    },
+    {
+      "id": "f5",
+      "type": "reversed comparison",
+      "fake": "As the molasses cooled, it became thinner, which hampered rescuers.",
+      "truth": "As the molasses cooled, it became thicker, which hampered rescuers."
+    }
+  ],
+  "traps": [
+    {
+      "id": "t1",
+      "sentence": "The disaster struck shortly after noon on a day that counted as warm, at about 40 degrees Fahrenheit, after several bitterly cold days.",
+      "why_true": "Contemporary accounts say the temperature rose to about 40°F on January 15 after a cold spell, and the warmth thinned the molasses."
+    },
+    {
+      "id": "t2",
+      "sentence": "The wave rose roughly 25 feet and moved at about 35 miles per hour.",
+      "why_true": "Standard accounts of the flood give an initial wave height of about 25 feet and a speed of around 35 mph."
+    },
+    {
+      "id": "t3",
+      "sentence": "The 18th Amendment, which began national Prohibition, was ratified the very next day.",
+      "why_true": "The 18th Amendment was ratified on January 16, 1919, the day after the flood."
+    }
+  ]
+}

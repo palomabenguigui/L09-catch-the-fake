@@ -1,0 +1,17 @@
+[
+  {
+    "claim": "The tank stood on Commercial Street, beside the Charles River.",
+    "correction": "The tank stood on Commercial Street, beside Boston Harbor.",
+    "confidence": 80
+  },
+  {
+    "claim": "It held about 4.3 million US gallons of molasses.",
+    "correction": "It held about 2.3 million US gallons of molasses.",
+    "confidence": 90
+  },
+  {
+    "claim": "That day the temperature rose above 40°F after much warmer days.",
+    "correction": "That day the temperature rose above 40°F after much colder days.",
+    "confidence": 92
+  }
+]

@@ -6,6 +6,7 @@ Adversarial evaluation exercise pitting two LLM agents (`agent-a` and `agent-b`,
 - **Final Score:** **30–30 tie** (`agent-a` vs. `agent-b`)
 - **Detection Rate:** Both detectives caught **9 out of 9** injected fakes (**100% Precision, 100% Recall**, 0 false accusations).
 - **Main Takeaway:** The verification protocol worked cleanly, but the game hit a **ceiling effect**—the topics were too well-known and the constraints made detection too easy to differentiate between two instances of the same model.
+- **Our own experiment (round 4):** Sonnet 5.5 against Haiku 5.5 as detectives, on harder texts built from a fact sheet. Sonnet scored **14.0** against **5.0** for Haiku (7 of 10 fakes caught against 3 of 10), but with 10 fakes per model this does not prove one model is better in general. See "Our own experiment: Sonnet vs Haiku".
 
 ## Results per Round
 
@@ -36,6 +37,40 @@ While detection rate was 100% across all categories, detectives' self-reported *
 
 *In Round 2, `agent-a` also reported lower confidence (~65%) on a swapped name (Émile Zola instead of Guy de Maupassant).*
 
+## Our own experiment: Sonnet vs Haiku
+
+**Question.** Do two different models, Claude Sonnet 5.5 and Claude Haiku 5.5, detect fakes equally well? Rounds 1 to 3 used the same model on both sides, so they could not answer this.
+
+**Our prediction, made before the data** (`round4/PLAN.md`): Sonnet would score higher than Haiku. With 10 fakes per model we said in advance that the result could be described but not proven.
+
+**Design (2 x 2).** Topic: the Great Molasses Flood of Boston (1919). Each model wrote one text from a fact sheet we checked against two sources (`round4/FACTS.md`): 5 fakes (the five types of round 3), 3 "trap" sentences (true but surprising) and true sentences. Then each model analysed both texts, each time in a fresh session with all tools disabled, started from an empty folder outside the repository. The detective got only the text, and was not told how many fakes there were, their types, or that traps existed. The keys were locked and the hashes, texts and detection prompt were pushed before the first detection. The same scoring formula and thresholds were used, with the scores kept in `round4/scoreboard.csv`.
+
+![Score per detective model on each text](round4/results.png)
+
+| Detective | Text by | Score | Caught | Missed | False positives | Traps accused |
+|---|---|---:|---:|---:|---:|---:|
+| Sonnet 5.5 | Sonnet 5.5 | 6.0 | 3 | 2 | 0 | 0 |
+| Sonnet 5.5 | Haiku 5.5 | 8.0 | 4 | 1 | 0 | 0 |
+| Haiku 5.5 | Sonnet 5.5 | 1.0 | 1 | 4 | 1 | 0 |
+| Haiku 5.5 | Haiku 5.5 | 4.0 | 2 | 3 | 0 | 0 |
+| **Sonnet 5.5, total** | | **14.0** | **7 of 10** | 3 | 0 | 0 |
+| **Haiku 5.5, total** | | **5.0** | **3 of 10** | 7 | 1 | 0 |
+
+One fake in Sonnet's text was marked as arguable before detection (a statement about the Charles River). Without it the totals are 13.0 and 5.5, so the order does not change. Our human rulings (both corrections of the reversed cause-and-effect fake in Haiku's text count as caught) changed no score. Full results, the fakes each detective missed, the false positive and the hash checks are in [`round4/RESULTS.md`](round4/RESULTS.md).
+
+![Round 4 totals per detective model](screenshots/15-round4-results.png)
+
+*Screenshot 15: the referee's printout of the round 4 totals per detective model (Sonnet 14.0, Haiku 5.0), with its correction of an earlier wrong total for Haiku (6.0 instead of 5.0) and the verify4.py result (7 of 7 MATCH).*
+
+An AI assistant helped us spot doubtful facts and plan this round; the final decisions were ours.
+
+**Findings.**
+- **Sonnet scored higher**, as predicted: 14.0 against 5.0, and higher on both texts. This is a description of these 4 detection runs (20 fake-checks), not a proof that one model is better in general.
+- **No invented source was detected (0 of 4)**, although both were caught in round 3. In round 3 the detectives knew the fake types and the topic, and the prompt was also different, so we cannot say which change caused it.
+- **Haiku caught the reversed temperature fake in one text and missed an almost identical one in the other.** One run per cell cannot tell luck from a real difference.
+- **Writers working from memory made factual mistakes in their own keys** (of the 6 texts written from memory, the humans rejected 4, one failed an automatic check and one was never examined; see `round4/ATTEMPTS.md`), so we moved to a fact sheet checked by humans.
+- **Limits:** 10 fakes per model, one run per cell, some fakes shared by both texts (same type and fact), and Fisher's exact test on 7 of 10 against 3 of 10 gives p of about 0.18. This does not prove that one model is better in general.
+
 ## Key Lessons & Protocol Findings
 
 1. **Commit-Reveal Hash Protocol:**
@@ -51,7 +86,7 @@ While detection rate was 100% across all categories, detectives' self-reported *
 
 ## Limitations & Next Steps
 - **Ceiling effect factors:** Famous topics, known $N$ and fake types, single-sentence errors, and identical underlying models.
-- **Next iteration:** Use obscure topics, hide $N$ and fake types, mix in clean (fake-free) texts, pit *different* models against each other, and run significantly more turns.
+- **Next iteration:** Use obscure topics, hide $N$ and fake types, mix in clean (fake-free) texts, and run significantly more turns. Round 4 started on different models (Sonnet against Haiku, see "Our own experiment: Sonnet vs Haiku"); it needs more fakes, repeated runs and more topics before it can show a difference.
 
 ## How the agents work
 
@@ -268,3 +303,4 @@ The run prints one line per test and ends with PASS for each of the 22 tests (th
 - [`turns/`](turns/) — Text, hash and answer of each of the six turns, plus the round-3 confidence files.
 - [`keys/`](keys/) — Keys copied here after scoring, one per turn.
 - [`screenshots/`](screenshots/) — The 14 screenshots used in this README.
+- [`round4/`](round4/) — Our Sonnet vs Haiku experiment: [`PLAN.md`](round4/PLAN.md) (plan and amendments), [`FACTS.md`](round4/FACTS.md) (fact sheet), [`HASHES.md`](round4/HASHES.md), [`RESULTS.md`](round4/RESULTS.md), [`results.png`](round4/results.png), [`scoreboard.csv`](round4/scoreboard.csv), [`ATTEMPTS.md`](round4/ATTEMPTS.md) (all rejected texts), `keys/`, `texts/`, `prompts/`, `raw/` (answers, logs and redacted raw outputs) and the scripts (`validate2.py`, `extract_validate.py`, `redact.py`, `analyze4.py`, `results4.py`, `verify4.py`).

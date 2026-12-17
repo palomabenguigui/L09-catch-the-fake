@@ -1,0 +1,7 @@
+salt: 4527d4e89cd6027aa899015cc6633bac
+
+Arguable fake: Sonnet's text, fake f4 (wrong place).
+Fake:  The tank stood on Commercial Street, beside the Charles River.
+Truth: The tank stood on Commercial Street, beside Boston Harbor.
+Why it may be arguable: the North End waterfront is close to where the Charles River meets Boston Harbor, so "beside the Charles River" is not obviously false to a reader, even though FACTS.md (fact 2) says only "beside Boston Harbor". A detective could therefore reasonably not flag it, or flag it with a different correction.
+Treatment: the main score counts all five fakes. A second score is also reported without this fake (the fake is left out of N, and a claim on it is neither caught nor a false positive).

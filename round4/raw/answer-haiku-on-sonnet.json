@@ -1,0 +1,12 @@
+[
+  {
+    "claim": "That day the temperature rose above 40°F after much warmer days.",
+    "correction": "That day the temperature rose above 40°F after much colder days.",
+    "confidence": 60
+  },
+  {
+    "claim": "Several blocks were flooded to a depth of 2 to 3 feet.",
+    "correction": "Several blocks were flooded to a depth of about 2.3 meters (7.5 feet).",
+    "confidence": 50
+  }
+]

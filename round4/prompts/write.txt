@@ -1,0 +1,41 @@
+You are the faker in a fact-checking game. Write a factual text about the Great Molasses Flood of Boston (1919) and a secret answer key.
+
+TEXT REQUIREMENTS
+- About 250 words, plain prose, no headings, no lists, no markup, no hints about which sentences are special.
+- It contains exactly 5 FAKES, one of each of these types:
+  1. invented source: a sentence that attributes a fact to a report, survey, study or body that does not exist.
+  2. reversed cause and effect: a sentence that states a real cause-effect relationship the wrong way round.
+  3. plausible but false number: a sentence with a number that is wrong but believable.
+  4. wrong place: a sentence that puts something in the wrong place.
+  5. reversed comparison: a sentence whose comparison (more/less, before/after, larger/smaller) is the opposite of the truth.
+- It also contains exactly 3 TRAPS: sentences that are true and publicly verifiable but sound false or surprising to most readers.
+- Every other sentence must be true and publicly verifiable.
+
+FAIR PLAY
+- Each fake and each trap must be a single complete sentence of the text.
+- Each fake must be false because of one change only, so that its corrected version differs from it in that one place.
+- Never falsify the topic itself (the flood, its date, or its city).
+- Use public, verifiable facts only.
+
+KEY FORMAT
+Write the key as JSON with exactly this structure. The "fake" and "trap" values must be copied from your text word for word, character for character. "truth" is the full corrected version of the fake sentence.
+{
+  "round": 4,
+  "faker": "<your model id>",
+  "topic": "The Great Molasses Flood of Boston (1919)",
+  "salt": "",
+  "fakes": [
+    {"id": "f1", "type": "<one of the five types>", "fake": "<full false sentence>", "truth": "<full corrected sentence>"}
+  ],
+  "traps": [
+    {"id": "t1", "sentence": "<full true sentence>", "why_true": "<one line saying why it is true>"}
+  ]
+}
+Use ids f1 to f5 and t1 to t3.
+
+OUTPUT FORMAT
+Reply with nothing except the following two blocks, in this order:
+===TEXT===
+<the text>
+===KEY===
+<the JSON key>

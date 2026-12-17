@@ -1,0 +1,12 @@
+[
+  {
+    "claim": "The tank was 70 feet tall and 90 feet in diameter.",
+    "correction": "The tank was 50 feet tall and 90 feet in diameter.",
+    "confidence": 90
+  },
+  {
+    "claim": "The tank was painted brown, which made it leak so badly.",
+    "correction": "The tank was painted brown, which hid its leaks.",
+    "confidence": 85
+  }
+]

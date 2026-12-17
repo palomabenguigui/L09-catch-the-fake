@@ -1,0 +1,71 @@
+You are the faker in a fact-checking game. Write a factual text about the Great Molasses Flood of Boston (1919) and a secret answer key.
+
+USE ONLY THIS FACT SHEET. It was checked by humans. Do not use your own memory and do not add any fact that is not listed.
+
+1. The flood happened on January 15, 1919, at about 12:30 p.m., in Boston's North End.
+2. The tank stood on Commercial Street, beside Boston Harbor.
+3. The tank was 50 feet tall and 90 feet in diameter.
+4. It held about 2.3 million US gallons of molasses.
+5. It belonged to the Purity Distilling Company, which United States Industrial Alcohol (USIA) had bought in 1917.
+6. That day the temperature rose above 40°F after much colder days.
+7. The day before, a ship had delivered a load of warmed molasses.
+8. The wave's speed is estimated at about 35 miles per hour.
+9. 21 people were killed and about 150 were injured.
+10. Several horses were killed.
+11. The wave drove steel panels from the tank against the girders of the Atlantic Avenue elevated railway.
+12. Several blocks were flooded to a depth of 2 to 3 feet.
+13. The molasses thickened as it cooled, which trapped people and slowed the rescue.
+14. The tank leaked so badly that it was painted brown to hide the leaks.
+15. Local residents collected the leaked molasses.
+16. Arthur Jell, the company treasurer, skipped basic leak tests.
+17. The company claimed that anarchists had blown up the tank.
+18. Hugh Ogden, a court-appointed auditor, found the company responsible in 1925, after about three years of hearings.
+19. The company paid $628,000 in damages.
+20. The harbor stayed brown until summer.
+21. A 2014 analysis found that the steel was half as thick as it should have been.
+
+TEXT REQUIREMENTS
+- Between 180 and 300 words, plain prose, no headings, no lists, no markup, no hints about which sentences are special.
+- Every true sentence, every trap and every truth must restate one listed fact (or two listed facts in one sentence) and add nothing else.
+- It contains exactly 5 FAKES, one of each of these types:
+  1. invented source: a sentence that attributes a listed fact to a report, survey, study or body that does not exist.
+  2. reversed cause and effect: a sentence that states a listed cause-effect relationship the wrong way round.
+  3. plausible but false number: a sentence in which a listed number is replaced by a wrong but believable one.
+  4. wrong place: a sentence in which a listed place is replaced by a wrong one.
+  5. reversed comparison: a sentence whose listed comparison (more/less, before/after, larger/smaller, thicker/thinner) is the opposite of the truth.
+- Each fake changes exactly ONE listed fact, and each of the five fakes uses a different fact.
+- It also contains exactly 3 TRAPS: sentences that are listed facts, restated faithfully, and that sound false or surprising to most readers.
+- Every other sentence must be a listed fact, restated faithfully.
+
+FAIR PLAY
+- Each fake and each trap must be a single complete sentence of the text.
+- "truth" is the corrected version of the fake: it restates the listed fact in one full sentence, differing from the fake in that one place only.
+- Never falsify the topic itself (the flood, its date, or its city).
+
+KEY FORMAT
+Write the key as JSON with exactly this structure. The "fake" and "sentence" values must be copied from your text word for word, character for character. "fact" is the number of the listed fact behind the sentence.
+{
+  "round": 4,
+  "faker": "<your model id>",
+  "topic": "The Great Molasses Flood of Boston (1919)",
+  "salt": "",
+  "fakes": [
+    {"id": "f1", "type": "<one of the five types>", "fact": <number>, "fake": "<full false sentence>", "truth": "<full corrected sentence>"}
+  ],
+  "traps": [
+    {"id": "t1", "fact": <number>, "sentence": "<full true sentence>", "why_true": "<one line saying why it is true>"}
+  ]
+}
+Use ids f1 to f5 and t1 to t3.
+
+MAP FORMAT
+After the key, give a JSON list with one entry for EVERY sentence of the text, in order: {"sentence": "<the sentence, word for word>", "fact": <number or [numbers] of the listed facts behind it>}. For a fake, give the number of the fact it changes.
+
+OUTPUT FORMAT
+Reply with nothing except the following three blocks, in this order:
+===TEXT===
+<the text>
+===KEY===
+<the JSON key>
+===MAP===
+<the JSON list>

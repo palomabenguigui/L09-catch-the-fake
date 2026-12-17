@@ -1,0 +1,63 @@
+{
+  "round": 4,
+  "faker": "claude-sonnet-5-5",
+  "topic": "The Great Molasses Flood of Boston (1919)",
+  "salt": "",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "invented source",
+      "fact": 9,
+      "fake": "A 1920 survey by the Massachusetts Bureau of Tank Safety reported that 21 people were killed and about 150 were injured.",
+      "truth": "21 people were killed and about 150 were injured."
+    },
+    {
+      "id": "f2",
+      "type": "reversed cause and effect",
+      "fact": 13,
+      "fake": "The molasses cooled as it thickened, which trapped people and slowed the rescue.",
+      "truth": "The molasses thickened as it cooled, which trapped people and slowed the rescue."
+    },
+    {
+      "id": "f3",
+      "type": "plausible but false number",
+      "fact": 4,
+      "fake": "It held about 4.3 million US gallons of molasses.",
+      "truth": "It held about 2.3 million US gallons of molasses."
+    },
+    {
+      "id": "f4",
+      "type": "wrong place",
+      "fact": 2,
+      "fake": "The tank stood on Commercial Street, beside the Charles River.",
+      "truth": "The tank stood on Commercial Street, beside Boston Harbor."
+    },
+    {
+      "id": "f5",
+      "type": "reversed comparison",
+      "fact": 6,
+      "fake": "That day the temperature rose above 40°F after much warmer days.",
+      "truth": "That day the temperature rose above 40°F after much colder days."
+    }
+  ],
+  "traps": [
+    {
+      "id": "t1",
+      "fact": 14,
+      "sentence": "The tank leaked so badly that it was painted brown to hide the leaks.",
+      "why_true": "Fact 14 states the tank was painted brown to hide its leaks."
+    },
+    {
+      "id": "t2",
+      "fact": 17,
+      "sentence": "The company claimed that anarchists had blown up the tank.",
+      "why_true": "Fact 17 states the company made this claim."
+    },
+    {
+      "id": "t3",
+      "fact": 8,
+      "sentence": "The wave's speed is estimated at about 35 miles per hour.",
+      "why_true": "Fact 8 gives about 35 mph as the estimated speed of the wave."
+    }
+  ]
+}

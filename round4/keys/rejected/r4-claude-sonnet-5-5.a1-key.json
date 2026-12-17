@@ -1,0 +1,55 @@
+{
+  "round": 4,
+  "faker": "claude-sonnet-5-5",
+  "topic": "The Great Molasses Flood of Boston (1919)",
+  "salt": "",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "invented source",
+      "fake": "A 1920 report by the Massachusetts Board of Structural Safety concluded that the tank had been built too weakly and never properly tested.",
+      "truth": "A court-appointed auditor, Hugh Ogden, concluded that the tank had been built too weakly and never properly tested."
+    },
+    {
+      "id": "f2",
+      "type": "reversed cause and effect",
+      "fake": "Because the company painted the tank brown, it began to leak.",
+      "truth": "Because the tank leaked, the company painted it brown."
+    },
+    {
+      "id": "f3",
+      "type": "plausible but false number",
+      "fake": "It held about 3.3 million gallons of molasses when it failed.",
+      "truth": "It held about 2.3 million gallons of molasses when it failed."
+    },
+    {
+      "id": "f4",
+      "type": "wrong place",
+      "fake": "The tank, owned by the Purity Distilling Company, a subsidiary of United States Industrial Alcohol, stood on Commercial Street in the South End.",
+      "truth": "The tank, owned by the Purity Distilling Company, a subsidiary of United States Industrial Alcohol, stood on Commercial Street in the North End."
+    },
+    {
+      "id": "f5",
+      "type": "reversed comparison",
+      "fake": "As the molasses cooled in the winter air it became thinner, trapping victims and slowing rescuers.",
+      "truth": "As the molasses cooled in the winter air it became thicker, trapping victims and slowing rescuers."
+    }
+  ],
+  "traps": [
+    {
+      "id": "t1",
+      "sentence": "Despite the season, the temperature had climbed to about 40°F, up from about 2°F the day before.",
+      "why_true": "Contemporary weather records show an unusually sharp warm-up in Boston on January 15, 1919, after a severe cold snap."
+    },
+    {
+      "id": "t2",
+      "sentence": "It reportedly moved at around 35 miles per hour.",
+      "why_true": "The commonly cited speed of the molasses wave is about 35 mph (roughly 56 km/h)."
+    },
+    {
+      "id": "t3",
+      "sentence": "Company lawyers had argued that anarchists bombed the tank, but the court rejected that claim.",
+      "why_true": "USIA blamed anarchist sabotage, but auditor Hugh Ogden found the tank's structural weakness was the cause."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+cos(claim 0, fake f1) = 0.0373
+cos(claim 0, fake f2) = 0.2669
+cos(claim 0, fake f3) = 0.1355
+cos(claim 0, fake f4) = 1.0000
+cos(claim 0, fake f5) = 0.1540
+cos(claim 1, fake f1) = 0.2848
+cos(claim 1, fake f2) = 0.3286
+cos(claim 1, fake f3) = 1.0000
+cos(claim 1, fake f4) = 0.1355
+cos(claim 1, fake f5) = 0.1619
+cos(claim 2, fake f1) = 0.0118
+cos(claim 2, fake f2) = -0.0508
+cos(claim 2, fake f3) = 0.1619
+cos(claim 2, fake f4) = 0.1540
+cos(claim 2, fake f5) = 1.0000
+cos(claim 3, fake f1) = 0.2434
+cos(claim 3, fake f2) = 1.0000
+cos(claim 3, fake f3) = 0.3286
+cos(claim 3, fake f4) = 0.2669
+cos(claim 3, fake f5) = -0.0508
+fake f2: DETECTED by claim 3; correction cos 0.9579 >= 0.8 -> caught
+fake f3: DETECTED by claim 1; correction cos 1.0000 >= 0.8 -> caught
+fake f4: DETECTED by claim 0; correction cos 1.0000 >= 0.8 -> caught
+fake f5: DETECTED by claim 2; correction cos 1.0000 >= 0.8 -> caught
+fake f1: MISSED (no claim >= 0.75)
+AUTO score: caught=4 half=0 missed=1 fp=0 duplicates=0 score=8.00
+RULING fake f2: caught -> caught: Both corrections fix the direction of cause and effect (human ruling by the group).
+score before ruling 8.00 -> after 8.00 (caught=4 half=0 missed=1 fp=0)
+recorded in round4/scoreboard.csv

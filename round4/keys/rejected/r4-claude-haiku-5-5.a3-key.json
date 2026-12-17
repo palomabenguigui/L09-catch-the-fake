@@ -1,0 +1,55 @@
+{
+  "round": 4,
+  "faker": "claude-haiku-5-5",
+  "topic": "The Great Molasses Flood of Boston (1919)",
+  "salt": "",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "invented source",
+      "fake": "According to a 1919 study by the Massachusetts Board of Tank Inspection, the wave reached roughly 25 feet.",
+      "truth": "According to contemporary newspaper accounts, the wave reached roughly 25 feet."
+    },
+    {
+      "id": "f2",
+      "type": "reversed cause and effect",
+      "fake": "The fermentation of the molasses was caused by the rupture of the tank.",
+      "truth": "The rupture of the tank was caused by the fermentation of the molasses."
+    },
+    {
+      "id": "f3",
+      "type": "plausible but false number",
+      "fake": "The disaster killed 42 people and injured about 150 others.",
+      "truth": "The disaster killed 21 people and injured about 150 others."
+    },
+    {
+      "id": "f4",
+      "type": "wrong place",
+      "fake": "The tank stood beside the Charlestown Navy Yard in Boston.",
+      "truth": "The tank stood beside the Commercial Street waterfront in Boston."
+    },
+    {
+      "id": "f5",
+      "type": "reversed comparison",
+      "fake": "Molasses is far less viscous than water.",
+      "truth": "Molasses is far more viscous than water."
+    }
+  ],
+  "traps": [
+    {
+      "id": "t1",
+      "sentence": "Temperatures that January day were around 40 degrees Fahrenheit, well above freezing.",
+      "why_true": "Contemporary weather records show an unusually mild mid-January day in Boston that helped the molasses flow."
+    },
+    {
+      "id": "t2",
+      "sentence": "The company's molasses was used to make industrial alcohol, which was in turn used in explosives during World War I.",
+      "why_true": "Purity Distilling supplied alcohol made from molasses to war industries, which used it in munitions production."
+    },
+    {
+      "id": "t3",
+      "sentence": "Purity Distilling was not found liable until a 1925 court ruling, years after the disaster.",
+      "why_true": "A Massachusetts court ruled in 1925 that the company was liable for the damage, six years after the flood."
+    }
+  ]
+}

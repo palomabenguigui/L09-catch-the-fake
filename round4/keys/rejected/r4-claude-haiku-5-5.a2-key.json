@@ -1,0 +1,55 @@
+{
+  "round": 4,
+  "faker": "claude-haiku-5-5",
+  "topic": "The Great Molasses Flood of Boston (1919)",
+  "salt": "",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "invented source",
+      "fake": "According to a 1919 survey by the Boston Port Authority, the tank had never been properly tested before it was filled.",
+      "truth": "According to a 1919 investigation by the Boston Finance Commission, the tank had never been properly tested before it was filled."
+    },
+    {
+      "id": "f2",
+      "type": "reversed cause and effect",
+      "fake": "Pressure inside the tank caused fermentation, which contributed to its collapse.",
+      "truth": "Fermentation inside the tank caused pressure, which contributed to its collapse."
+    },
+    {
+      "id": "f3",
+      "type": "plausible but false number",
+      "fake": "Thirty-one people died and about 150 were injured, many of them workers and passersby.",
+      "truth": "Twenty-one people died and about 150 were injured, many of them workers and passersby."
+    },
+    {
+      "id": "f4",
+      "type": "wrong place",
+      "fake": "On January 15, 1919, a huge steel tank holding molasses burst in Boston's Charlestown neighborhood, releasing a wave of syrup that swept through nearby streets.",
+      "truth": "On January 15, 1919, a huge steel tank holding molasses burst in Boston's North End neighborhood, releasing a wave of syrup that swept through nearby streets."
+    },
+    {
+      "id": "f5",
+      "type": "reversed comparison",
+      "fake": "Cold weather made the molasses flow faster than it would in summer.",
+      "truth": "Cold weather made the molasses flow slower than it would in summer."
+    }
+  ],
+  "traps": [
+    {
+      "id": "t1",
+      "sentence": "Witnesses estimated that the wave traveled at about 35 miles per hour, crushing buildings and damaging the supports of the elevated railway.",
+      "why_true": "Contemporary estimates put the wave's speed at roughly 35 mph, which sounds implausible for molasses."
+    },
+    {
+      "id": "t2",
+      "sentence": "Rescuers waded through the sticky mess, and cleanup crews later used salt water from the harbor to wash the streets.",
+      "why_true": "Cleanup crews used seawater and sand to wash molasses from the streets, which surprises most readers."
+    },
+    {
+      "id": "t3",
+      "sentence": "The tank belonged to the Purity Distilling Company, and its molasses was destined for the production of alcohol later used in explosives during the First World War.",
+      "why_true": "The molasses was bound for alcohol used in munitions production under a World War I contract, which sounds unlikely for a food product."
+    }
+  ]
+}

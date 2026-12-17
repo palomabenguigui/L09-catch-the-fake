@@ -1,0 +1,5 @@
+round,faker,detector,N,caught,half,missed,fp,score,appeal
+4,claude-sonnet-5-5,claude-sonnet-5-5,5,3,0,2,0,6.0,none
+4,claude-haiku-5-5,claude-sonnet-5-5,5,4,0,1,0,8.0,none
+4,claude-sonnet-5-5,claude-haiku-5-5,5,1,0,4,1,1.0,none
+4,claude-haiku-5-5,claude-haiku-5-5,5,2,0,3,0,4.0,none

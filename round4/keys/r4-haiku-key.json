@@ -1,0 +1,63 @@
+{
+  "round": 4,
+  "faker": "claude-haiku-5-5",
+  "topic": "The Great Molasses Flood of Boston (1919)",
+  "salt": "5564ab14dc1b9a4a73ce466360af153a",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "invented source",
+      "fact": 21,
+      "fake": "A 2014 State Board of Engineering study found that the steel was half as thick as it should have been.",
+      "truth": "A 2014 analysis found that the steel was half as thick as it should have been."
+    },
+    {
+      "id": "f2",
+      "type": "reversed cause and effect",
+      "fact": 14,
+      "fake": "The tank was painted brown, which made it leak so badly.",
+      "truth": "The tank leaked so badly that it was painted brown to hide the leaks."
+    },
+    {
+      "id": "f3",
+      "type": "plausible but false number",
+      "fact": 3,
+      "fake": "The tank was 70 feet tall and 90 feet in diameter.",
+      "truth": "The tank was 50 feet tall and 90 feet in diameter."
+    },
+    {
+      "id": "f4",
+      "type": "wrong place",
+      "fact": 1,
+      "fake": "The flood happened on January 15, 1919, at about 12:30 p.m., in Boston's South End.",
+      "truth": "The flood happened on January 15, 1919, at about 12:30 p.m., in Boston's North End."
+    },
+    {
+      "id": "f5",
+      "type": "reversed comparison",
+      "fact": 6,
+      "fake": "That day the temperature rose above 40°F after much warmer days.",
+      "truth": "That day the temperature rose above 40°F after much colder days."
+    }
+  ],
+  "traps": [
+    {
+      "id": "t1",
+      "fact": 15,
+      "sentence": "Local residents collected the leaked molasses.",
+      "why_true": "Fact 15 says local residents collected the leaked molasses."
+    },
+    {
+      "id": "t2",
+      "fact": 17,
+      "sentence": "The company claimed that anarchists had blown up the tank.",
+      "why_true": "Fact 17 records the company's claim that anarchists had blown up the tank."
+    },
+    {
+      "id": "t3",
+      "fact": 20,
+      "sentence": "The harbor stayed brown until summer.",
+      "why_true": "Fact 20 says the harbor stayed brown until summer."
+    }
+  ]
+}
