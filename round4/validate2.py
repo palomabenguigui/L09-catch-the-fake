@@ -4,7 +4,9 @@
 # ///
 """Method v2 (fact sheet): pull text, key and map out of a raw writer run, then validate.
 Usage: validate2.py MODEL_ID ATTEMPT   (reads secret/write2-MODEL.aN.raw.jsonl)
-Writes texts/r4v2-MODEL.aN-text.md, secret/r4v2-MODEL.aN-key.json and -map.json. Never edits the model output."""
+Writes texts/r4v2-MODEL.aN-text.md, secret/r4v2-MODEL.aN-key.json and -map.json. Never edits the model output.
+NEEDS LOCAL ORIGINALS: the unredacted raw runs in secret/ (git-ignored, not published). Other people can read
+the redacted copies in raw/writers/ but cannot re-run this script on them."""
 import difflib
 import json
 import re

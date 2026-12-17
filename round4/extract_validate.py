@@ -4,6 +4,8 @@
 # ///
 """Step C/D helper: pull text and key out of a raw writer run, then validate them.
 Usage: extract_validate.py MODEL_ID ATTEMPT   (reads secret/write-MODEL.aN.raw.jsonl)
+NEEDS LOCAL ORIGINALS: the unredacted raw runs in secret/ (git-ignored, not published). Other people can read
+the redacted copies in raw/writers/ but cannot re-run this script on them.
 Writes texts/r4-MODEL.aN-text.md and secret/r4-MODEL.aN-key.json. Never edits the model output."""
 import difflib
 import json

@@ -4,7 +4,7 @@
 # ///
 """Round 4 analysis: reads keys, texts and detector answers; recomputes the scores with
 tools/score_turn.py (same thresholds), counts traps accused, the score without the arguable fake,
-and the confidence on correct claims vs false positives. Writes nothing except raw/analysis4.json."""
+and the confidence on correct claims vs false positives. Writes nothing except raw/analysis4.json. Needs only published files (keys/, texts/, raw/answer-*.json)."""
 import json
 import re
 import sys
@@ -33,7 +33,7 @@ def main():
     out, per_det = {}, {}
     for det in ("sonnet", "haiku"):
         for w in ("sonnet", "haiku"):
-            key = json.loads((HERE / "secret" / f"r4-{w}-key.json").read_text())
+            key = json.loads((HERE / "keys" / f"r4-{w}-key.json").read_text())
             claims = json.loads((HERE / "raw" / f"answer-{det}-on-{w}.json").read_text())
             text = (HERE / "texts" / f"r4-{w}-text.md").read_text().strip()
             sents = re.split(r"(?<=[.!?])\s+", text)

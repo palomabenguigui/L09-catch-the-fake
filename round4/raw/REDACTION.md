@@ -1,6 +1,6 @@
 # Redaction of raw outputs
 
-The raw outputs of the `claude -p` runs contain session and message UUIDs, API request ids and a local temp-folder path. The files in `raw/detect/` and `raw/writers/` are copies with those replaced by placeholders (`<uuid-N>`, `<api-id-N>`, `<redacted-temp-path>`). Nothing else was changed: for every file the script checked that the model's answer, the model name, the usage block, the tool list and the API-key source are identical to the original. The originals are kept locally (git-ignored).
+The raw outputs of the `claude -p` runs contain session and message UUIDs, API request ids and a local temp-folder path. The files in `raw/detect/` and `raw/writers/` are copies with those replaced by placeholders (`<uuid-N>`, `<api-id-N>`, `<redacted-temp-path>`). Nothing else was changed: for every file the script checked that the model's answer, the model name, the usage data (`modelUsage` and `usage`, compared as whole objects), the tool list and the API-key source are identical to the original. The originals are kept locally (git-ignored).
 
 | Redacted copy | SHA-256 of original | SHA-256 of copy | Answer, model, usage, tools unchanged |
 |---|---|---|---|
