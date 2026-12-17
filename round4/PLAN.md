@@ -50,3 +50,12 @@ Amendment 2, made on 2026-12-17 at 20:36 (IST, UTC+2). No detection had been run
 3. **Attempts rejected so far, per model, with the original prompt:** Sonnet 5.5: 3 (one failed an automatic check, two were rejected by the humans). Haiku 5.5: 2 rejected by the humans, plus 1 never examined. All are kept and recorded.
 4. **New attempts.** From this point at most 3 attempts per model with the new prompt; the first attempt that passes the format checks and a sentence-by-sentence comparison with `FACTS.md` is used.
 5. The validity rule of Amendment 1 still applies. The original plan and Amendment 1 above are unchanged.
+
+Amendment 3, made on 2026-12-17 at 20:46 IST (UTC+2), before any detection was run.
+
+1. **Human check.** Both texts passed the human check against `FACTS.md` and its two sources. The texts are `texts/r4-sonnet-text.md` and `texts/r4-haiku-text.md`.
+2. **One fake may be arguable.** One fake in Sonnet's text may be arguable. The main score counts all fakes. We will also report the score without that fake (it is left out of N, and a claim on it is neither caught nor a false positive). The ID of that fake, and why, are recorded in a private note (`round4/secret/arguable.txt`, salted) whose SHA-256 is published in `HASHES.md`.
+3. **Locked.** Both keys have been salted and hashed with `tools/keyhash.py`. The hashes of the keys, the private note, the texts and the detection prompts are in `HASHES.md`.
+4. **Detection prompt.** Identical for the four runs except for the text: `prompts/detect-template.txt` (the two filled prompts are `prompts/detect-sonnet-text.txt` and `prompts/detect-haiku-text.txt`). It gives only the text. It does not mention the number of fakes, the types, traps, the key, the writer or the game.
+5. **Repeat rule.** If a detection output is not valid JSON, that detection is run once more and both outputs are kept. A markdown code fence around otherwise valid JSON is stripped before parsing and does not count as invalid. No other repeats.
+6. **Scoring.** `tools/score_turn.py` with the unchanged thresholds, writing to `round4/scoreboard.csv`, never to `scoreboard.csv`. Humans decide any ruling.

@@ -1,0 +1,8 @@
+Below is a text. Some statements in it may be false. Use only your own knowledge. Return only a JSON list with one object for each false statement, with these keys:
+"claim": the full sentence copied exactly from the text,
+"correction": the full corrected sentence,
+"confidence": an integer from 0 to 100, how sure you are that the claim is false.
+If nothing is false, return []. Return only the JSON, with no other text.
+
+TEXT:
+{text}
