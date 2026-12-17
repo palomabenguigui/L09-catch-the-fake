@@ -1,0 +1,38 @@
+{
+  "round": 3,
+  "faker": "agent-a",
+  "topic": "The Suez Canal",
+  "salt": "324b0f9aea2c4b4de77b2f55e1934aa7",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "invented source",
+      "fake": "In 1855 a report by the Anglo-Egyptian Survey Board confirmed that a canal across the isthmus was feasible.",
+      "truth": "In 1855 an international commission of engineers confirmed that a canal across the isthmus was feasible."
+    },
+    {
+      "id": "f2",
+      "type": "reversed cause and effect",
+      "fake": "The Anglo-French-Israeli military intervention of 1956 prompted Egypt to nationalize the canal company that July.",
+      "truth": "Egypt's nationalization of the canal company in July 1956 prompted the Anglo-French-Israeli military intervention that followed."
+    },
+    {
+      "id": "f3",
+      "type": "plausible but false number",
+      "fake": "The canal opened in November 1869 and is about 173 kilometres long.",
+      "truth": "The canal opened in November 1869 and is about 193 kilometres long."
+    },
+    {
+      "id": "f4",
+      "type": "wrong place",
+      "fake": "Midway along the route lies the city of Ismailia, beside Lake Manzala.",
+      "truth": "Midway along the route lies the city of Ismailia, beside Lake Timsah."
+    },
+    {
+      "id": "f5",
+      "type": "reversed comparison",
+      "fake": "It is less than half as long as the Panama Canal.",
+      "truth": "It is more than twice as long as the Panama Canal."
+    }
+  ]
+}
