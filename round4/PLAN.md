@@ -32,3 +32,13 @@ We will also report the effect of the writer: the same detective on the other mo
 
 ## Limit
 With 10 fakes per detective model (5 per text, 2 texts), we can **describe** the result but **not prove** which model is better. A difference of one or two fakes is well inside chance. The two texts also differ in difficulty, and each model's text is written by a single sample. The result is an observation, not a test of the prediction.
+
+## Amendments before play
+
+Amendment 1, made on 2026-12-17 at 20:21 (IST, UTC+2). No detection had been run and no key had been locked when it was made.
+
+1. **Length rule changed.** The text length rule is now **180 to 300 words** for both models. The original plan said "about 250 words"; the check we used before this amendment was 200 to 300 words. **Reason:** Haiku 5.5 wrote 185, 194 and 194 words in three attempts with the same prompt, so the 200-word limit would have excluded it every time; the prompt is the same for both models and was not changed.
+2. **New validity rule.** A text is **invalid** if a truth sentence, a trap, or any unmarked sentence is false or disputed. This is judged by the humans before locking. It does not depend on the score.
+3. **Attempt order.** For each model, the first attempt that passes all checks is used. A text is never chosen because it looks easier or harder. Every attempt, valid or not, is kept and recorded.
+
+The original plan above is unchanged.
