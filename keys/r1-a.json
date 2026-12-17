@@ -1,0 +1,14 @@
+{
+  "round": 1,
+  "faker": "agent-a",
+  "topic": "The Solar System",
+  "salt": "1f9c8fd1595ea7d0338353b3fa9e417b",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "gross error",
+      "fake": "Jupiter is the smallest planet, and its mass is lower than that of Earth.",
+      "truth": "Jupiter is the largest planet, and its mass exceeds that of all the other planets combined."
+    }
+  ]
+}
