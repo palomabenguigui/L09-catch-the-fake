@@ -1,0 +1,26 @@
+{
+  "round": 2,
+  "faker": "agent-b",
+  "topic": "The Eiffel Tower",
+  "fakes": [
+    {
+      "id": "f1",
+      "type": "changed number",
+      "fake": "Construction began in January 1888 under the direction of Gustave Eiffel's company.",
+      "truth": "Construction began in January 1887 under the direction of Gustave Eiffel's company."
+    },
+    {
+      "id": "f2",
+      "type": "negation removed",
+      "fake": "Eiffel's firm did not engineer the internal iron framework of the Statue of Liberty.",
+      "truth": "Eiffel's firm engineered the internal iron framework of the Statue of Liberty."
+    },
+    {
+      "id": "f3",
+      "type": "changed name",
+      "fake": "Before it opened, a protest petition was signed by artists including Émile Zola and Charles Garnier.",
+      "truth": "Before it opened, a protest petition was signed by artists including Guy de Maupassant and Charles Garnier."
+    }
+  ],
+  "salt": "5fdc16e40997a9d7bef6f11995e47e82"
+}

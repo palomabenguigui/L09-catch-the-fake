@@ -1,0 +1,5 @@
+[
+  {"claim": "Construction began in January 1888 under the direction of Gustave Eiffel's company.", "correction": "Construction began in January 1887 under the direction of Gustave Eiffel's company."},
+  {"claim": "Eiffel's firm did not engineer the internal iron framework of the Statue of Liberty.", "correction": "Eiffel's firm engineered the internal iron framework of the Statue of Liberty."},
+  {"claim": "Before it opened, a protest petition was signed by artists including Émile Zola and Charles Garnier.", "correction": "Before it opened, a protest petition was signed by artists including Guy de Maupassant and Charles Garnier."}
+]
