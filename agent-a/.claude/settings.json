@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "additionalDirectories": [".."],
+    "deny": [
+      "WebSearch",
+      "WebFetch",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Read(~/BIU/L09/debate/agent-b/**)",
+      "Edit(~/BIU/L09/debate/agent-b/**)",
+      "Edit(~/BIU/L09/debate/tools/**)",
+      "Edit(~/BIU/L09/debate/RULES.md)"
+    ]
+  }
+}

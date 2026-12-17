@@ -1,0 +1,4 @@
+agent-a/secret/
+agent-b/secret/
+.venv
+__pycache__/
