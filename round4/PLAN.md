@@ -42,3 +42,11 @@ Amendment 1, made on 2026-12-17 at 20:21 (IST, UTC+2). No detection had been run
 3. **Attempt order.** For each model, the first attempt that passes all checks is used. A text is never chosen because it looks easier or harder. Every attempt, valid or not, is kept and recorded.
 
 The original plan above is unchanged.
+
+Amendment 2, made on 2026-12-17 at 20:36 (IST, UTC+2). No detection had been run and no key had been locked when it was made.
+
+1. **Method change.** Writers must now use only a fact sheet checked by the humans (`FACTS.md`, with its sources), not their own memory. The writing prompt is changed accordingly and is identical for both models: true sentences, traps and truths use only the listed facts; each fake changes exactly one listed fact; each truth restates that fact in one full sentence; each trap is a listed fact that sounds surprising. Unchanged: the same five fake types, 3 traps and 180-300 words.
+2. **Reason.** Every candidate so far was rejected at the human fact check because it contained a disputed or unsupported fact written from memory. The fact sheet removes that source of error.
+3. **Attempts rejected so far, per model, with the original prompt:** Sonnet 5.5: 3 (one failed an automatic check, two were rejected by the humans). Haiku 5.5: 2 rejected by the humans, plus 1 never examined. All are kept and recorded.
+4. **New attempts.** From this point at most 3 attempts per model with the new prompt; the first attempt that passes the format checks and a sentence-by-sentence comparison with `FACTS.md` is used.
+5. The validity rule of Amendment 1 still applies. The original plan and Amendment 1 above are unchanged.
