@@ -80,7 +80,7 @@ One fake in Sonnet's text was marked as arguable before detection (a statement a
 
 ![Round 4 totals per detective model](screenshots/15-round4-results.png)
 
-*Screenshot 15: the referee's printout of the round 4 totals per detective model (Sonnet 14.0, Haiku 5.0), with its correction of an earlier wrong total for Haiku (6.0 instead of 5.0) and the verify4.py result (7 of 7 MATCH).*
+*Screenshot 15: the terminal output of `cat round4/scoreboard.csv` (the four round 4 rows, with the ruling `f2=caught` in the appeal column of the two rows for Haiku's text) followed by `python3 round4/verify4.py`, which prints MATCH for the two keys, the private note, the two texts and the two detection prompts.*
 
 An AI assistant helped us spot doubtful facts and plan this round; the final decisions were ours.
 
@@ -105,7 +105,7 @@ An AI assistant helped us spot doubtful facts and plan this round; the final dec
    - Distinguishing a 90% detective from a 70% one (80% power, $\alpha = 0.05$) would require **~62 fakes per detective**.
 
 ## Limitations & Next Steps
-The factors behind the ceiling effect (famous topics, known $N$ and fake types, single-sentence errors, one model on both sides) and the next steps are in the "Final summary" at the end and in `debate.md`, section 9.
+The reasons for the ceiling effect are in `debate.md`, section 6, and the limitations and next steps are in section 9 (the "Final summary" at the end repeats the main points).
 
 ## How the agents work
 
@@ -348,7 +348,7 @@ This section says only what the Git history and the files show. A commit shows w
 - Rounds 1 to 3 ended 30–30. Each detective caught 9 of 9 fakes, so the game could not tell the two agents apart (ceiling effect).
 - In round 4, Sonnet 5.5 scored 14.0 and Haiku 5.5 scored 5.0 as detectives (7 of 10 fakes caught against 3 of 10). The result is not significant (Fisher p about 0.18, McNemar p = 0.125).
 - No invented source was detected in round 4 (0 of 4), although both were caught in round 3. We cannot say which change caused it.
-- All 6 keys of rounds 1 to 3 and all round 4 hashes match. A search of the agents' transcripts (`turns/messages.md`) found no access to the other agent's folder or to a key before its reveal, except blocked tests.
+- All 6 keys of rounds 1 to 3 and all round 4 hashes match. A search of the agents' transcripts (`turns/messages.md`) found no key seen before its reveal and no contents of the other agent's folder read; the only accesses were three blocked reads of a test file, and one `ls -R` by agent-a that listed the file names in agent-b's folder once.
 
 **Decisions we made, and why**
 - Human rulings stay with the humans. r3-b f1 stays "caught" (the society the detective named is real). r3-a f1 stays "caught": the detective corrected the planted error, and our own key has the same wrong year (1855; the commission's report is dated 1856), found after play. The key is unchanged and no score changed.
@@ -364,5 +364,5 @@ This section says only what the Git history and the files show. A commit shows w
 
 **Next steps**
 - Use many more fakes and repeat each run several times.
-- Let each model also write, on more topics, and add texts with no fakes.
+- Use more topics, with several texts per model, and add texts with no fakes.
 - Test the invented-source type alone, to find out why no one detected it.

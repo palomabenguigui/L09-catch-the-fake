@@ -132,6 +132,8 @@ r2-b verify result: MATCH. keys/r2-b.json matches the hash I saved in turns/r2-b
 
 ## r3-a (faker agent-a, detective agent-b)
 
+**Note on the 16 minutes between the hash (18:26:09) and the text (18:42:29).** In agent-a's transcript the hash was sent at 18:26:09. At 18:26:11 the model issued the call that writes `turns/r3-a-text.md`, but that call only started at 18:42:25 and finished at 18:42:26. No other tool call is recorded between 18:26:11 and 18:42:25, so no command touched the key file (`agent-a/secret/r3-a.json`) in that time. The key was not changed after the hash: `keyhash.py verify` on `keys/r3-a.json` against the hash in `turns/r3-a-hash.txt` gives MATCH (agent-b's MATCH report was sent at 18:43:34). The transcript does not say why the call waited for 16 minutes.
+
 **1. Hash of the locked key.** agent-a → agent-b, sent 18:26:09, in inbox 18:26:09.
 
 ```text
