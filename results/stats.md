@@ -35,5 +35,5 @@ Made by `tools/stats.py`. Standard library only. Counts are read from `scoreboar
 ## 6. Exact McNemar test, round 4 (paired fakes)
 
 - Method: both detective models judged the same 10 fakes (5 in each text), so the data are paired. Exact McNemar test: only the fakes caught by one model and not the other count. Two-sided p = 2 x P(X <= min(b, c)) with X ~ Binomial(b + c, 1/2).
-- Input (from `analysis4.json`): caught by both 3, only by Sonnet 4, only by Haiku 0, by neither 3.
+- Input (from `round4/raw/analysis4.json`): caught by both 3, only by Sonnet 4, only by Haiku 0, by neither 3.
 - Result: **p = 0.125**. The conclusion does not change: 4 against 0 is the strongest possible result with 4 disagreements, and it is still not significant at 0.05.

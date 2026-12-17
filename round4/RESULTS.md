@@ -7,7 +7,7 @@ Everything here comes from the files in this folder. The prediction (written in 
 - Topic: the Great Molasses Flood of Boston (1919). Each model wrote one text from a fact sheet checked by us (`FACTS.md`): 5 fakes (one per type), 3 "trap" sentences (true but surprising) and true sentences.
 - 2 x 2 design: each detective model analysed both texts, each time in a fresh `claude -p` session with all tools disabled, started from an empty folder outside the repository, under the user's login (no API key). The detective got only the text and a generic request. The prompts are in `prompts/`.
 - Same scoring formula and thresholds as rounds 1 to 3 (`tools/score_turn.py`), written to `round4/scoreboard.csv`, not to the main `scoreboard.csv`.
-- The keys were locked (salted SHA-256 in `HASHES.md`) and pushed, together with the texts and the detection prompts, in commit `931dcd3` before the first detection.
+- The keys were locked (salted SHA-256). The hashes of the keys and of the private note, the texts and the detection prompts were pushed in commit `931dcd3` before the first detection. The keys themselves were published later, with the results.
 
 ![Score per detective model on each text](results.png)
 
@@ -124,7 +124,7 @@ The published keys are byte for byte the files that were locked and used for sco
 - `keys/`: both keys and the private note, as locked. `keys/rejected/` holds the keys of all rejected attempts and `keys/pre-lock/` the unsalted keys and fact maps of the two accepted attempts.
 - `texts/`: every text written, rejected or accepted. `ATTEMPTS.md` says why each attempt was rejected.
 - `prompts/`: the two writing prompts and the detection prompts. `PLAN.md`: the plan and Amendments 1 to 3. `FACTS.md`: the fact sheet. `HASHES.md`: the locked hashes.
-- `raw/`: the answers, the score logs, `analysis4.json`, and the redacted raw outputs of the model sessions (`raw/detect/`, `raw/writers/`). The raw outputs contained session ids, API request ids and a local temp-folder path; these were replaced by placeholders. `raw/REDACTION.md` lists the SHA-256 of every original and every copy and states that the answer, model name, usage and tool list are unchanged.
+- `raw/`: the answers, the score logs, `raw/analysis4.json`, and the redacted raw outputs of the model sessions (`raw/detect/`, `raw/writers/`). The raw outputs contained session ids, API request ids and a local temp-folder path; these were replaced by placeholders. `raw/REDACTION.md` lists the SHA-256 of every original and every copy and states that the answer, model name, usage and tool list are unchanged.
 - Scripts (each 150 lines or fewer): `analyze4.py`, `results4.py` and `verify4.py` read only published files (`keys/`, `texts/`, `raw/`), so anyone can re-run them. `validate2.py`, `extract_validate.py` (format checks) and `redact.py` need the unredacted original runs in `secret/`, which are git-ignored and not published, so they can only be re-run on the computer where the runs were made. The statistics are in `../tools/stats.py`.
 
 ## Limits

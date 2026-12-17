@@ -17,6 +17,8 @@ Rule since Amendment 1: a text is invalid if a truth, a trap or any unmarked sen
 | claude-sonnet-5-5 | 2 | 212 | **invalid (automatic check)** | Fake f5 is identical to its truth ("The temperature that day was well above the frigid readings of the previous days."): the sentence is not false, so it is not a fake. |
 | claude-sonnet-5-5 | 3 | 250 | **rejected by humans** | The wave height differs between sources, and the Prohibition sentence is loose. |
 
+Note: `PLAN.md`, Amendment 2, says every candidate was rejected at the human fact check. The table is more exact: of the 6 texts, 4 were rejected by the humans, 1 failed an automatic check and 1 was never examined.
+
 Attempts are used in order and the first one that passes is taken; no text is chosen because it looks easier or harder. Every attempt is kept.
 
 ## Method change (Amendment 2)

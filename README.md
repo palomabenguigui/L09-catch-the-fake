@@ -99,7 +99,7 @@ An AI assistant helped us spot doubtful facts and plan this round; the final dec
 2. **Limits of Automated Scoring:**
    - Before play, we added a `CHECK` warning for digits and negations, because a wrong-year correction reached a cosine similarity of **0.8687** in our tests. Later, a valid correction in the actual game reached **0.8717**, which confirmed that no threshold can cleanly separate the two.
 3. **Human-in-the-Loop Arbitration:**
-   - In Round 3b, the faker mistakenly claimed a real historical society (*Société d'Études du Canal de Suez*, founded 1846) was invented. Had the faker judged unilaterally, `agent-a` would have lost 29–30 (this is hypothetical: under our rules only the human referee can lower a result). Human review kept the ruling as **caught**.
+   - In Round 3b, the faker questioned a correction that named a real historical society (*Société d'Études du Canal de Suez*, founded 1846), writing that it "invents a source" (exact quote in `turns/messages.md`). Had the faker judged unilaterally, `agent-a` would have lost 29–30 (this is hypothetical: under our rules only the human referee can lower a result). Human review kept the ruling as **caught**.
 4. **Statistical Power** (all tests with their inputs: [`results/stats.md`](results/stats.md), made by [`tools/stats.py`](tools/stats.py)):
    - Fisher's exact test on 9/9 vs. 9/9 gives `p = 1` (95% exact CI for a true detection rate: **66.4%–100%**).
    - Distinguishing a 90% detective from a 70% one (80% power, $\alpha = 0.05$) would require **~62 fakes per detective**.

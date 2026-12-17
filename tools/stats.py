@@ -95,7 +95,7 @@ def main():
     both = sum(1 for p in pairs if p[2] and p[3])
     say("## 6. Exact McNemar test, round 4 (paired fakes)\n")
     say("- Method: both detective models judged the same 10 fakes (5 in each text), so the data are paired. Exact McNemar test: only the fakes caught by one model and not the other count. Two-sided p = 2 x P(X <= min(b, c)) with X ~ Binomial(b + c, 1/2).")
-    say(f"- Input (from `analysis4.json`): caught by both {both}, only by Sonnet {only_s}, only by Haiku {only_h}, by neither {10 - both - only_s - only_h}.")
+    say(f"- Input (from `round4/raw/analysis4.json`): caught by both {both}, only by Sonnet {only_s}, only by Haiku {only_h}, by neither {10 - both - only_s - only_h}.")
     say(f"- Result: **p = {mcnemar_exact(only_s, only_h):.3f}**. The conclusion does not change: 4 against 0 is the strongest possible result with 4 disagreements, and it is still not significant at 0.05.\n")
     Path(ROOT / "results" / "stats.md").write_text("\n".join(OUT), encoding="utf-8")
     print("\n".join(OUT))
