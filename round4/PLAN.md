@@ -1,0 +1,34 @@
+# Round 4 plan (our own experiment)
+
+Written and pushed **before any text or key exists**.
+
+## Question
+Do two different models detect fakes equally well?
+
+## Prediction (made before the data)
+Claude Sonnet 5.5 will score higher than Claude Haiku 5.5, because it is the more capable model.
+
+## Design
+- **Topic:** the Great Molasses Flood of Boston (1919).
+- **Models:** Claude Sonnet 5.5 (`claude-sonnet-5-5`) and Claude Haiku 5.5 (`claude-haiku-5-5`).
+- **Writing:** each model writes one text, in its own fresh session with the same prompt.
+- **Each text:** about 250 words, 5 fakes of the same five types as round 3 (invented source, reversed cause and effect, plausible but false number, wrong place, reversed comparison) and 3 *traps*: true, verifiable sentences that sound false.
+- **Detection:** both models analyse both texts, so 2 x 2 = 4 detections. Each detection runs in a fresh session that has never seen a key, with all tools disabled (no internet).
+- **What the detectives are told:** only the text. Not how many fakes there are, not their types, and not that traps exist.
+- **Detective output:** a JSON list of `{claim, correction, confidence}`, with confidence from 0 to 100.
+- **Key format:** our existing format plus a `traps` list. Each key is locked with the usual salted SHA-256 hash before any detection is run.
+- **Scoring:** same formula and thresholds as rounds 1-3, unchanged: `score = max(0, 10 * (caught + 0.5 * half) / N - FP)`, detection at cosine >= 0.75, correction at cosine >= 0.80. Accusing any true sentence, including a trap, is a false positive.
+- **Untouched:** rounds 1-3, `RULES.md`, `scoreboard.csv`, the existing tools and the thresholds. Everything for this experiment lives in `round4/`.
+
+## How we will measure it
+For each of the 4 detections, and then per detective model:
+1. **Score** (0-10, formula above).
+2. **Recall:** fakes detected out of 5.
+3. **False positives:** claims that match no fake.
+4. **Traps accused:** how many of the 3 traps were accused. These are a subset of the false positives, reported separately.
+5. **Confidence:** the reported confidence on correct claims and on false positives, to see whether it tells them apart.
+
+We will also report the effect of the writer: the same detective on the other model's text.
+
+## Limit
+With 10 fakes per detective model (5 per text, 2 texts), we can **describe** the result but **not prove** which model is better. A difference of one or two fakes is well inside chance. The two texts also differ in difficulty, and each model's text is written by a single sample. The result is an observation, not a test of the prediction.
