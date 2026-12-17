@@ -91,7 +91,7 @@ One fake in Sonnet's text was marked as arguable before detection, in `keys/argu
 
 ## Paired comparison (McNemar)
 
-Both detective models judged the same 10 fakes (5 in each text), so the data are paired. The Fisher test above treats the two models as independent groups, which is not the case. For each fake we look at the pair (Sonnet, Haiku): both caught 3, neither caught 3, only Sonnet caught 4, only Haiku caught 0. The exact McNemar test only uses the 4 + 0 disagreements and gives **p = 0.125** (two-sided). The conclusion does not change: Sonnet caught more, but with this few fakes it is not significant. Method, inputs and the other tests: [`../results/stats.md`](../results/stats.md), made by [`../tools/stats.py`](../tools/stats.py).
+Both detective models judged the same 10 fakes (5 in each text), so the data are paired. The Fisher test (see Limits and `../results/stats.md`) treats the two models as independent groups, which is not the case. For each fake we look at the pair (Sonnet, Haiku): both caught 3, neither caught 3, only Sonnet caught 4, only Haiku caught 0. The exact McNemar test only uses the 4 + 0 disagreements and gives **p = 0.125** (two-sided). The conclusion does not change: Sonnet caught more, but with this few fakes it is not significant. Method, inputs and the other tests: [`../results/stats.md`](../results/stats.md), made by [`../tools/stats.py`](../tools/stats.py).
 
 ## Analysis added after the results
 

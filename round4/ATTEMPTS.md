@@ -32,7 +32,7 @@ Pushed before generation: `FACTS.md` and Amendment 2 (commit `f2f9b70`, 2026-12-
 | Model | Attempt | Words | Verdict | Comparison with FACTS.md |
 |---|---|---|---|---|
 | claude-sonnet-5-5 | 1 | 249 | accepted: passed the automatic checks and the human check (both texts approved by the group, then locked) | All 13 unmarked sentences and the 3 traps are word for word a listed fact; every truth is the listed fact word for word; each fake changes one fact. All 21 facts used. |
-| claude-haiku-5-5 | 1 | 231 | accepted: passed the automatic checks and the human check (both texts approved by the group, then locked) | All 11 unmarked sentences and the 3 traps are word for word a listed fact; every truth is the listed fact word for word; each fake changes one fact. Fact 10 unused. |
+| claude-haiku-5-5 | 1 | 231 | accepted: passed the automatic checks and the human check (both texts approved by the group, then locked) | All 12 unmarked sentences and the 3 traps are word for word a listed fact; every truth is the listed fact word for word; each fake changes one fact. Fact 10 unused. |
 
 *Note written before play: "No detection has been run and no key is locked." That was true when this was written. The keys were locked and pushed in commit `931dcd3`, and the detections were run after that.*
 

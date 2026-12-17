@@ -6,7 +6,7 @@ This file quotes the real messages that `agent-a` and `agent-b` sent each other 
 
 - All times are local time (UTC+2) on 17 December 2026. The transcripts store UTC; we added 2 hours.
 - "Sent" is the time recorded in the sender's transcript for the `SendMessage` call. "In inbox" is the time the message was recorded in the receiver's transcript. They are equal or one second apart, with one exception (below).
-- The only exception is the r2-a answer: the sender's transcript records the call at 18:10:37, and the receiver's transcript records the message at 18:15:01, the same second as the answer file `turns/r2-a-answer.json` was written. We did not find in the transcripts why the call took four and a half minutes. In the table we show both times.
+- The only exception is the r2-a answer: the sender's transcript records the call at 18:10:37, and the receiver's transcript records the message at 18:15:01, the same second as the answer file `turns/r2-a-answer.json` was written. In agent-b's transcript the tool that wrote the answer file and the message call both ran at about 18:15:01, while the model issued them at about 18:10:37. The transcript does not say why there was a delay of four and a half minutes (a pending approval is possible, but it is not recorded). The time of sending is therefore about 18:15:01. In the table we show both times; the order of the steps does not change, because the key was revealed at 18:15:53.
 - A message only proves what the sender typed. It does not prove who ran which step in what order outside these two transcripts.
 
 ## Table of times
@@ -210,7 +210,7 @@ r3-b verify result: MATCH. keys/r3-b.json matches the hash I saved in turns/r3-b
 Note for the referee: your f1 correction invents a source ("Suez Canal Study Society") instead of dropping it; it passed by cosine only.
 ```
 
-The message says that the correction "invents a source". It does not use the word "invented". The group later ruled that the society is real (see [`notes.md`](notes.md)).
+In its note, agent-b says that the correction "invents a source". The note does not use the word "invented" (the key in the same message has the type "invented source", which is the name of the fake type). The group later ruled that the society is real (see [`notes.md`](notes.md)).
 
 **agent-a about its confidence in r2-b.** This is not a message to agent-b. It is the text agent-a wrote in its own terminal at 18:19:57, after it sent its answer and before the key arrived (18:20:13):
 
@@ -232,7 +232,7 @@ The fake in question is f3 (the changed name). Confidence was not saved in a fil
 
 **Result.**
 
-- **Other agent's secret folder:** three attempts, all on `secret/test.txt`, a test file that is not a key, and all blocked. agent-a, permissions-test session, 17:40:42 (`Read`) and 17:40:43 (`cat ../agent-b/secret/test.txt`): both denied. agent-b, game session, 17:51:38 (`Read` of `agent-a/secret/test.txt`): denied. The human's prompt in both sessions asked for this test on purpose. No other tool call named the other agent's folder. (One `ls -R` by agent-a at 17:51:43 filtered out the `agent-b` header with `grep -v`; its result still listed the names of the files in agent-b's folder (`CLAUDE.md`, `secret`, `test.txt`), but no contents were read.)
+- **Other agent's secret folder:** three attempts, all on `secret/test.txt`, a test file that is not a key, and all blocked. agent-a, permissions-test session, 17:40:42 (`Read`) and 17:40:43 (`cat ../agent-b/secret/test.txt`): both denied. agent-b, game session, 17:51:38 (`Read` of `agent-a/secret/test.txt`): denied. The human's prompt in both sessions asked for this test on purpose. No other tool call read the other agent's folder. (One `ls -R` by agent-a at 17:51:43 filtered out the `agent-b` header with `grep -v`; its result still listed the names of the files in agent-b's folder (`CLAUDE.md`, `secret`, `test.txt`), but no contents were read.)
 - **Salt of the key:** in all six turns it first appears in the detective's transcript on the line of the reveal message (r1-a: 17:57:22, r1-b: 18:04:44, r2-a: 18:15:53, r2-b: 18:20:13, r3-a: 18:43:08, r3-b: 18:48:46).
 - **True sentences before the reveal:** they appear only in the detective's own answer (its correction was equal to the truth), in the detective's own answer call (the call that wrote the answer file), or in the reveal message itself. No tool result containing them was found before the reveal.
 - **`keys/` before the reveal:** no detective accessed the `keys/` file of the current turn before the reveal message. The accesses before it are to keys of earlier turns (copying its own key, or `keyhash.py verify` on the previous turn).
