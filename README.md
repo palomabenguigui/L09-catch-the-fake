@@ -23,7 +23,15 @@ Adversarial evaluation exercise pitting two LLM agents (`agent-a` and `agent-b`,
 | Scoreboard | [`scoreboard.csv`](scoreboard.csv) |
 | Charts and tables | [`debate.png`](debate.png), [`confidence.png`](confidence.png), [`results/tables.md`](results/tables.md) |
 | Statistics (confidence interval, Fisher, sign test, sample size, McNemar) | [`results/stats.md`](results/stats.md), [`tools/stats.py`](tools/stats.py) |
-| Results, reflection, appeals and referee notes | [`debate.md`](debate.md), [`turns/notes.md`](turns/notes.md) |
+| Scores per round; limitations and next steps | [`debate.md`](debate.md) (sections [1](debate.md#1-scores) and [9](debate.md#9-limitations-and-next-steps)) |
+| True and false positives, false negatives, precision and recall | [`debate.md` section 2](debate.md#2-detection-per-agent-and-round) |
+| Which fakes were detected least | [`debate.md` section 3](debate.md#3-which-fakes-are-hardest) |
+| Appeals and human rulings (with the referee notes) | [`debate.md` section 4](debate.md#4-appeals-and-human-decisions), [`turns/notes.md`](turns/notes.md) |
+| Was the faker a fair judge? What the hash does and does not protect | [`debate.md` section 5](debate.md#5-was-the-faker-a-fair-judge) |
+| Did the score drop as the difficulty rose? | [`debate.md` section 6](debate.md#6-did-the-score-drop-as-the-difficulty-rose) |
+| H0: are 6 turns enough to say that one agent is better? | [`debate.md` section 7](debate.md#7-are-6-turns-enough-to-say-that-one-agent-is-better) |
+| What we learned from a judge who is part of the game | [`debate.md` section 8](debate.md#8-what-we-learned-from-a-judge-who-is-part-of-the-game) |
+| Round 4 in the reflection | [`debate.md` section 10](debate.md#10-round-4-what-changed-when-we-used-two-models) |
 | Manual score check; screenshots | [Manual score check](#manual-score-check), [Screenshots](#screenshots) |
 | Our own experiment (Sonnet vs Haiku) | [Our own experiment](#our-own-experiment-sonnet-vs-haiku), [`round4/RESULTS.md`](round4/RESULTS.md) |
 | Who did what; final summary | [Who did what](#who-did-what), [Final summary](#final-summary) |
