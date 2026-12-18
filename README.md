@@ -34,7 +34,7 @@ Adversarial evaluation exercise pitting two LLM agents (`agent-a` and `agent-b`,
 | Round 4 in the reflection | [`debate.md` section 10](debate.md#10-round-4-what-changed-when-we-used-two-models) |
 | Manual score check; screenshots | [Manual score check](#manual-score-check), [Screenshots](#screenshots) |
 | Our own experiment (Sonnet vs Haiku) | [Our own experiment](#our-own-experiment-sonnet-vs-haiku), [`round4/RESULTS.md`](round4/RESULTS.md) |
-| Who did what; final summary | [Who did what](#who-did-what), [Final summary](#final-summary) |
+| Final summary | [Final summary](#final-summary) |
 
 ## Results per Round
 
@@ -341,14 +341,6 @@ The run prints one line per test and ends with PASS for each of the 22 tests (th
 - [`keys/`](keys/) — Keys copied here after scoring, one per turn.
 - [`screenshots/`](screenshots/) — The 15 screenshots used in this README.
 - [`round4/`](round4/) — Our Sonnet vs Haiku experiment: [`PLAN.md`](round4/PLAN.md) (plan and amendments), [`FACTS.md`](round4/FACTS.md) (fact sheet), [`HASHES.md`](round4/HASHES.md), [`RESULTS.md`](round4/RESULTS.md), [`results.png`](round4/results.png), [`scoreboard.csv`](round4/scoreboard.csv), [`ATTEMPTS.md`](round4/ATTEMPTS.md) (all rejected texts), `keys/`, `texts/`, `prompts/`, `raw/` (answers, logs and redacted raw outputs) and the scripts (`validate2.py`, `extract_validate.py`, `redact.py`, `analyze4.py`, `results4.py`, `verify4.py`).
-
-## Who did what
-
-This section says only what the Git history and the files show. A commit shows who uploaded a change, not all the work behind it.
-
-- **Git history up to commit `098e442` (19 commits).** 15 commits by the account "Paloma Benguigui": the rules and tools, the six turns, the analysis, the sections about the agents in this README, and round 4. Each of them has the line `Co-Authored-By: Claude Sonnet 5.5`. 3 commits by "shiradvir": `debate.md` (`653998c`) and two rewrites that extended the short README created in `5f66bde` (`a198f62`, `cba6dfb`). 1 commit by "palomabenguigui" (`fe9790f`, "Update README.md").
-- **What Claude did.** `agent-a` and `agent-b` are Claude Code sessions: they played faker and detective and sent the messages in `turns/messages.md`. A third Claude session, named referee, built and ran the tools, scored the turns, made the analysis files, ran the round 4 detections and drafted README sections and the round 4 documents, under the humans' instructions. `round4/FACTS.md` says that it was drafted with AI help and checked by the group against the sources.
-- **What we decided.** The humans start every turn and make the rulings: `RULES.md` says that only the human referee can make a ruling. The decisions are written in the files: the rulings (`turns/notes.md` and the appeal column of `scoreboard.csv` and `round4/scoreboard.csv`), the round 4 plan, prediction and amendments (`round4/PLAN.md`), the approval of the two round 4 texts (Amendment 3), and the decision that r3-a f1 stays "caught" (`turns/notes.md`).
 
 ## Final summary
 
